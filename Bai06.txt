@@ -1,0 +1,24 @@
+# Bai06 - Toi uu CI/CD Pipeline va Maven Caching
+
+Workflow su dung `actions/setup-java@v4` voi tuy chon:
+
+```yaml
+cache: maven
+```
+
+Y nghia:
+
+- Lan chay dau tien, Maven tai dependency tu Maven Central nhu binh thuong.
+- Cac lan chay sau, GitHub Actions khoi phuc cache cua thu muc Maven local repository.
+- Thoi gian build giam vi dependency khong can tai lai tu dau.
+
+De xac minh, xem log cua GitHub Actions:
+
+- Truoc khi co cache: log thuong co nhieu dong download dependency.
+- Sau khi co cache: log co thong tin cache duoc restore va so dong download it hon.
+
+Lenh build trong workflow:
+
+```powershell
+mvn -B verify
+```
